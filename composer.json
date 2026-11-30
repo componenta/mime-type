@@ -8,7 +8,8 @@
     },
     "require-dev": {
         "pestphp/pest": "^4.0",
-        "phpstan/phpstan": "^2.1"
+        "phpstan/phpstan": "^2.1",
+        "phpbench/phpbench": "^1.7"
     },
     "autoload": {
         "psr-4": {
@@ -29,7 +30,8 @@
             "@catalog-check",
             "@test",
             "@analyse"
-        ]
+        ],
+        "bench": "@php vendor/bin/phpbench run --report=aggregate"
     },
     "config": {
         "sort-packages": true,

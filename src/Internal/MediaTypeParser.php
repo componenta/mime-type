@@ -36,9 +36,6 @@ final class MediaTypeParser
 
         while ($offset < $length) {
             self::skipWhitespace($value, $offset);
-            if ($offset === $length) {
-                break;
-            }
             if ($value[$offset++] !== ';') {
                 throw InvalidMimeTypeException::forValue($input);
             }
@@ -94,6 +91,16 @@ final class MediaTypeParser
 
     public static function tryNormalize(string $input): ?string
     {
+        if (!str_contains($input, ';')) {
+            // Bare types use the very same restricted name grammar as parse().
+            // Trimming only SP/HTAB cannot hide a prohibited control byte.
+            $value = trim($input, " \t");
+
+            return preg_match('~\A' . self::NAME . '/' . self::NAME . '\z~D', $value) === 1
+                ? strtolower($value)
+                : null;
+        }
+
         try {
             [$type, $subtype] = self::parse($input);
             return $type . '/' . $subtype;

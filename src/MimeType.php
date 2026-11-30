@@ -50,7 +50,7 @@ final readonly class MimeType implements \Stringable
 
     public static function isValid(string $value): bool
     {
-        return self::tryCreate($value) !== null;
+        return self::tryNormalize($value) !== null;
     }
 
     /** The normalized type/subtype, without parameters. */
@@ -63,6 +63,9 @@ final readonly class MimeType implements \Stringable
     public function equals(self|string ...$types): bool
     {
         foreach ($types as $type) {
+            if ($type === $this->value) {
+                return true;
+            }
             $candidate = $type instanceof self ? $type->value : MediaTypeParser::tryNormalize($type);
             if ($candidate === $this->value) {
                 return true;
