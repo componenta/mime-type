@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Componenta\Detector\Exception;
+namespace Componenta\Mime\Exception;
 
 class InvalidMimeTypeException extends \InvalidArgumentException
 {

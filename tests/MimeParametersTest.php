@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Componenta\Detector\Tests;
+namespace Componenta\Mime\Tests;
 
-use Componenta\Detector\Exception\InvalidMimeTypeException;
-use Componenta\Detector\MimeParameters;
-use Componenta\Detector\MimeType;
+use Componenta\Mime\Exception\InvalidMimeTypeException;
+use Componenta\Mime\MimeParameters;
+use Componenta\Mime\MimeType;
 use PHPUnit\Framework\Assert;
 
 test('MIME parameters provide case-insensitive read-only collection access', function (): void {

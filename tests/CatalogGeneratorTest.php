@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Componenta\Detector\Tests;
+namespace Componenta\Mime\Tests;
 
 use PHPUnit\Framework\Assert;
 

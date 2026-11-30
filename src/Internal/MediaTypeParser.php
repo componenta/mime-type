@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Componenta\Detector\Internal;
+namespace Componenta\Mime\Internal;
 
-use Componenta\Detector\Exception\InvalidMimeTypeException;
+use Componenta\Mime\Exception\InvalidMimeTypeException;
 
 /** @internal Parses concrete media types, not Accept media ranges. */
 final class MediaTypeParser

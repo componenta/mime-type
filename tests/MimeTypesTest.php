@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Componenta\Detector\Tests;
+namespace Componenta\Mime\Tests;
 
-use Componenta\Detector\MimeTypes\{Application, Audio, Font, Image, Message, Model, Multipart, Text, Video};
+use Componenta\Mime\MimeTypes\{Application, Audio, Font, Image, Message, Model, Multipart, Text, Video};
 use PHPUnit\Framework\Assert;
 
 test('every enum has unique canonical values and round trips', function (): void {

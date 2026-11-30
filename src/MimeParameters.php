@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Componenta\Detector;
+namespace Componenta\Mime;
 
-use Componenta\Detector\Exception\InvalidMimeTypeException;
-use Componenta\Detector\Internal\MediaTypeParser;
+use Componenta\Mime\Exception\InvalidMimeTypeException;
+use Componenta\Mime\Internal\MediaTypeParser;
 
 /**
  * Immutable, case-insensitive collection of decoded MIME type parameters.

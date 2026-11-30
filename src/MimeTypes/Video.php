@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Componenta\Detector\MimeTypes;
+namespace Componenta\Mime\MimeTypes;
 
 enum Video: string
 {
@@ -130,7 +130,7 @@ enum Video: string
      */
     public static function isVideo(string $mimeType): bool
     {
-        $value = \Componenta\Detector\Internal\MediaTypeParser::tryNormalize($mimeType);
+        $value = \Componenta\Mime\Internal\MediaTypeParser::tryNormalize($mimeType);
         return $value !== null && str_starts_with($value, 'video/');
     }
 

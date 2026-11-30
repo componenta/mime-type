@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Componenta\Detector\Tests;
+namespace Componenta\Mime\Tests;
 
-use Componenta\Detector\Exception\InvalidMimeTypeException;
-use Componenta\Detector\MimeType;
-use Componenta\Detector\MimeTypes\{Application, Video};
+use Componenta\Mime\Exception\InvalidMimeTypeException;
+use Componenta\Mime\MimeType;
+use Componenta\Mime\MimeTypes\{Application, Video};
 use PHPUnit\Framework\Assert;
 
 test('parses type and quoted parameters', function (): void {

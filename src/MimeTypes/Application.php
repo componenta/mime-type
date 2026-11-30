@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Componenta\Detector\MimeTypes;
+namespace Componenta\Mime\MimeTypes;
 
 enum Application: string
 {
@@ -232,7 +232,7 @@ enum Application: string
      */
     public static function isApplication(string $mimeType): bool
     {
-        $value = \Componenta\Detector\Internal\MediaTypeParser::tryNormalize($mimeType);
+        $value = \Componenta\Mime\Internal\MediaTypeParser::tryNormalize($mimeType);
         return $value !== null && str_starts_with($value, 'application/');
     }
 

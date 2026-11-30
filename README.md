@@ -8,12 +8,12 @@ Immutable concrete MIME types, parameters and curated MIME type enumerations. PH
 
 `composer require componenta/mime-type:^1.0`
 
-The original `Componenta\Detector` namespace is retained intentionally for compatibility. Do not install alongside MIME Type Detector versions below 3.1, which bundle the same classes.
+The package owns the `Componenta\Mime` namespace. Detector 3.x uses these value objects; older detector versions have their own distinct types.
 
 ## [`MimeType`](src/MimeType.php)
 
 ```php
-use Componenta\Detector\MimeType;
+use Componenta\Mime\MimeType;
 
 $mime = new MimeType('Text/HTML; charset=UTF-8; name="a;b.html"');
 echo $mime->value; // text/html
@@ -130,7 +130,7 @@ Classification methods inspect the MIME type name, not content. All methods belo
 An immutable collection of decoded MIME parameters. Names are case insensitive and normalized to lowercase; values preserve their case except `charset`. An absent parameter returns `null`, whereas an explicitly empty value returns `''`. Implements `ArrayAccess`, `IteratorAggregate` and `Countable`.
 
 ```php
-use Componenta\Detector\MimeType;
+use Componenta\Mime\MimeType;
 
 $parameters = (new MimeType('text/plain; charset=UTF-8; name="Example"'))->parameters;
 $parameters->has('CHARSET'); // true
@@ -224,7 +224,7 @@ Returns a fresh iterator over normalized string names and decoded string values 
 
 ## MIME type enumerations
 
-The enums in `Componenta\Detector\MimeTypes` contain canonical lowercase types and a `values()` method. Curated subsets, e.g. `Image::commonWebFormats()`, are not security checks or guarantees of browser support. The catalog is local, not an exhaustive IANA registry.
+The enums in `Componenta\Mime\MimeTypes` contain canonical lowercase types and a `values()` method. Curated subsets, e.g. `Image::commonWebFormats()`, are not security checks or guarantees of browser support. The catalog is local, not an exhaustive IANA registry.
 
 
 ### Common enum methods

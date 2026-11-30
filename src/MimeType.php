@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Componenta\Detector;
+namespace Componenta\Mime;
 
-use Componenta\Detector\Exception\InvalidMimeTypeException;
-use Componenta\Detector\Internal\MediaTypeParser;
-use Componenta\Detector\MimeTypes\{Application, Audio, Font, Image, Message, Model, Multipart, Text, Video};
+use Componenta\Mime\Exception\InvalidMimeTypeException;
+use Componenta\Mime\Internal\MediaTypeParser;
+use Componenta\Mime\MimeTypes\{Application, Audio, Font, Image, Message, Model, Multipart, Text, Video};
 
 final readonly class MimeType implements \Stringable
 {

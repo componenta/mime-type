@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Componenta\Detector\MimeTypes;
+namespace Componenta\Mime\MimeTypes;
 
 enum Multipart: string
 {
@@ -39,7 +39,7 @@ enum Multipart: string
      */
     public static function isMultipart(string $mimeType): bool
     {
-        $value = \Componenta\Detector\Internal\MediaTypeParser::tryNormalize($mimeType);
+        $value = \Componenta\Mime\Internal\MediaTypeParser::tryNormalize($mimeType);
         return $value !== null && str_starts_with($value, 'multipart/');
     }
 

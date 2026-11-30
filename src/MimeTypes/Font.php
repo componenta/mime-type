@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Componenta\Detector\MimeTypes;
+namespace Componenta\Mime\MimeTypes;
 
 enum Font: string
 {
@@ -45,7 +45,7 @@ enum Font: string
      */
     public static function isFont(string $mimeType): bool
     {
-        $value = \Componenta\Detector\Internal\MediaTypeParser::tryNormalize($mimeType);
+        $value = \Componenta\Mime\Internal\MediaTypeParser::tryNormalize($mimeType);
         return $value !== null && (str_starts_with($value, 'font/') || self::tryFrom($value) !== null);
     }
 
