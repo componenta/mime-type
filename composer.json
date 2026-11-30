@@ -1,0 +1,50 @@
+{
+    "name": "componenta/mime-type",
+    "description": "Immutable MIME type and parameter value objects and MIME type enumerations",
+    "type": "library",
+    "license": "MIT",
+    "require": {
+        "php": "^8.4"
+    },
+    "conflict": {
+        "componenta/mimetype-detector": "<3.1"
+    },
+    "require-dev": {
+        "pestphp/pest": "^4.0",
+        "phpstan/phpstan": "^2.1"
+    },
+    "autoload": {
+        "psr-4": {
+            "Componenta\\Detector\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Componenta\\Detector\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "catalog-generate": "@php scripts/generate-catalog.php",
+        "catalog-check": "@php scripts/generate-catalog.php --check",
+        "test": "@php vendor/bin/pest",
+        "analyse": "@php vendor/bin/phpstan analyse src --level=max --no-progress",
+        "check": [
+            "@catalog-check",
+            "@test",
+            "@analyse"
+        ]
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": {
+            "pestphp/pest-plugin": true
+        }
+    },
+    "extra": {
+        "branch-alias": {
+            "dev-main": "1.0.x-dev"
+        }
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}
