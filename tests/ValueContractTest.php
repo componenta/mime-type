@@ -45,8 +45,12 @@ test('enum values preserve declared order and classification accepts valid novel
     $expected = array_map(static fn (BackedEnum $case): string => $case->value, $enum::cases());
     expect($enum::values())->toBe($expected);
     $classifier = 'is' . $category;
+    $converter = 'to' . $category . 'Enum';
     $type = strtolower($category);
+    $novel = new MimeType($type . '/vnd.example.new');
     expect($enum::$classifier(strtoupper($type) . '/vnd.example.new; x="y"'))->toBeTrue()
+        ->and($novel->$classifier())->toBeTrue()
+        ->and($novel->$converter())->toBeNull()
         ->and($enum::$classifier($type . '/*'))->toBeFalse()
         ->and($enum::$classifier($type . '/plain; x='))->toBeFalse()
         ->and($enum::$classifier('x-unrelated/plain'))->toBeFalse();

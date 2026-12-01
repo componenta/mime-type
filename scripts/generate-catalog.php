@@ -17,8 +17,14 @@ $generated = [];
 
 $write = static function (string $path, string $content) use ($root, $check, &$failed): void {
     $path = $root . '/' . $path;
+    $existing = is_file($path) ? file_get_contents($path) : false;
+    $content = str_replace("\r\n", "\n", $content);
+    if (is_string($existing) && str_contains($existing, "\r\n")) {
+        $content = str_replace("\n", "\r\n", $content);
+    }
+
     if ($check) {
-        if (!is_file($path) || file_get_contents($path) !== $content) {
+        if ($existing !== $content) {
             fwrite(STDERR, "Generated file is out of date: $path\n");
             $failed = true;
         }
@@ -98,6 +104,10 @@ foreach (['Application', 'Audio', 'Font', 'Image', 'Message', 'Model', 'Multipar
 
     $path = 'src/MimeTypes/' . $enum . '.php';
     $source = file_get_contents($root . '/' . $path);
+    if ($source === false) {
+        throw new RuntimeException("Unable to read $path");
+    }
+    $source = str_replace("\r\n", "\n", $source);
     $begin = "    // BEGIN GENERATED MIME CASES\n";
     $end = "    // END GENERATED MIME CASES\n";
     $start = strpos($source, $begin);
