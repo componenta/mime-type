@@ -6,7 +6,7 @@ Immutable concrete MIME types, parameters and curated MIME type enumerations. PH
 
 ## Installation
 
-`composer require componenta/mime-type:^1.0`
+`composer require componenta/mime-type:^1.0.1`
 
 The package owns the `Componenta\Mime` namespace. Detector 3.x uses these value objects; older detector versions have their own distinct types.
 
