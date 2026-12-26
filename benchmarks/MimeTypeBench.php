@@ -20,6 +20,7 @@ final class MimeTypeBench
         yield 'canonical' => ['candidate' => 'image/png', 'normalized' => 'image/png'];
         yield 'outer whitespace' => ['candidate' => " \tIMAGE/PNG\t ", 'normalized' => 'image/png'];
         yield 'parameterized' => ['candidate' => 'image/png; charset=UTF-8; name="a;b"', 'normalized' => 'image/png'];
+        yield 'valid different type' => ['candidate' => 'text/plain', 'normalized' => 'text/plain'];
         yield 'invalid bare' => ['candidate' => 'image/*', 'normalized' => null];
         yield 'invalid parameter' => ['candidate' => 'image/png; name=', 'normalized' => null];
     }
@@ -30,7 +31,9 @@ final class MimeTypeBench
         $this->candidate = $params['candidate'];
         $this->value = new MimeType('image/png');
         if (MimeType::tryNormalize($this->candidate) !== $params['normalized']
-            || MimeType::tryCreate($this->candidate)?->value !== $params['normalized']) {
+            || MimeType::tryCreate($this->candidate)?->value !== $params['normalized']
+            || MimeType::isValid($this->candidate) !== ($params['normalized'] !== null)
+            || $this->value->equals($this->candidate) !== ($params['normalized'] === 'image/png')) {
             throw new RuntimeException('Benchmark input does not match expected grammar.');
         }
     }
