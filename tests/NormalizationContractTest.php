@@ -61,3 +61,14 @@ test('exact canonical matching still ignores valid parameters but never accepts 
     Assert::assertSame('utf-8', $type->charset);
     Assert::assertSame('Some;Name', $type->parameters->get('name'));
 });
+
+test('normalization and range matching trim only HTTP whitespace outside quoted parameters', function (): void {
+    $value = " \tMultipart/Mixed\t; boundary=\" Part;A \" \t";
+    $mime = new MimeType($value);
+
+    Assert::assertSame('multipart/mixed', MimeType::tryNormalize($value));
+    Assert::assertSame(' Part;A ', $mime->parameters->get('BOUNDARY'));
+    Assert::assertTrue($mime->matches('text/plain', "\tMULTIPART/* "));
+    Assert::assertFalse($mime->matches("multipart/*\r", "multipart/mixed\n"));
+    Assert::assertNull(MimeType::tryNormalize($value . "\r"));
+});

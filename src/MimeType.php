@@ -8,6 +8,8 @@ use Componenta\Mime\Exception\InvalidMimeTypeException;
 use Componenta\Mime\Internal\MediaTypeParser;
 use Componenta\Mime\MimeTypes\{Application, Audio, Font, Image, Message, Model, Multipart, Text, Video};
 
+use function trim;
+
 final readonly class MimeType implements \Stringable
 {
     public string $value;

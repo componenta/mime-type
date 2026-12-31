@@ -6,6 +6,10 @@ namespace Componenta\Mime\Internal;
 
 use Componenta\Mime\Exception\InvalidMimeTypeException;
 
+use function preg_match;
+use function str_contains;
+use function trim;
+
 /** @internal Parses concrete media types, not Accept media ranges. */
 final class MediaTypeParser
 {

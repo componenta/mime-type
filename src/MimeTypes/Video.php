@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Componenta\Mime\MimeTypes;
 
+use function str_starts_with;
+
 enum Video: string
 {
     // BEGIN GENERATED MIME CASES

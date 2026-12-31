@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Componenta\Mime\MimeTypes;
 
+use function str_starts_with;
+
 enum Message: string
 {
     // BEGIN GENERATED MIME CASES
